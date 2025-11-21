@@ -167,6 +167,19 @@ WHERE skill_id = ? AND project_id = ? """
         self.__executemany(sql, [(skill_id, project_id)])
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     manager = DB_Manager(DATABASE)
     manager.default_insert()
+
+    user_id = 1  # поставь свой user_id
+    project_name = "Tele-Pokemon Bot"
+    description = ("Телеграм-бот, который позволяет создать своего покемона с уникальными характеристиками")
+    url = "https://t.me/telepokemon_bot"
+    status_id = manager.get_status_id("В процессе разработки")
+
+    manager.insert_project((user_id, project_name, url, status_id))
+
+    # Если хочешь записать описание отдельно:
+    manager.update_projects("description", (description, project_name, user_id))
+
+    print("Проект успешно добавлен!")
